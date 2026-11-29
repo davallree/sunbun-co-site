@@ -172,6 +172,10 @@ h2{font-size:clamp(2rem,7.5vw,5.2rem);font-weight:700;letter-spacing:.2em;text-t
   .hero p{letter-spacing:.22em}
   .loc{margin-top:3rem}
 }
+@keyframes par{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,26.4vh,0)}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:scroll()){
+  .hero .bg{animation:par linear both;animation-timeline:scroll(root);animation-range:0 120vh}
+}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}.cue::after{animation:none}.hero .bg{transform:none!important}.qa summary::after{transition:none}.track{animation:none}.reel{overflow-x:auto}.track ul[aria-hidden]{display:none}
 }
@@ -334,6 +338,10 @@ document.documentElement.classList.add('js');
     rvs.forEach(function(el){io.observe(el)});
   }else{rvs.forEach(function(el){el.classList.add('show')})}
   var tick=false;
+  // Parallax: CSS scroll-driven animation where supported (runs off the main thread, smooth on phones).
+  // Otherwise JS fallback on mouse/trackpad devices only; touch devices get a static image instead of jitter.
+  var sdt=window.CSS&&CSS.supports&&CSS.supports('animation-timeline: scroll()');
+  var jsPar=!rm&&!sdt&&matchMedia('(hover: hover) and (pointer: fine)').matches;
   function update(){
     tick=false;var y=window.scrollY,h=window.innerHeight,probe=bar.offsetHeight/2,under=secs[0],cur=0;
     secs.forEach(function(s,i){var r=s.getBoundingClientRect();if(r.top<=probe&&r.bottom>probe)under=s;if(s.offsetTop<=y+h*.45)cur=i});
@@ -342,7 +350,7 @@ document.documentElement.classList.add('js');
     var mid=secs[0];secs.forEach(function(s){var r=s.getBoundingClientRect();if(r.top<=h/2&&r.bottom>h/2)mid=s});
     dotsEl.dataset.t=mid.dataset.nav||'dark';
     dots.forEach(function(a,i){a.classList.toggle('on',i===cur)});
-    if(!rm&&y<h*1.2)bg.style.transform='translate3d(0,'+(y*.22)+'px,0)';
+    if(jsPar&&y<h*1.2)bg.style.transform='translate3d(0,'+(y*.22)+'px,0)';
   }
   addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(update)}},{passive:true});
   addEventListener('resize',update);update();
