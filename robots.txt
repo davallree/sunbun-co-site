@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sunbun-donut-co.netlify.app/sitemap.xml
