@@ -40,7 +40,7 @@
 :root{--mustard:#C98A17;--mustard-d:#9C6A0C;--blush:#F4C6D3;--cream:#FFF9F0;--chalk:#222320;--frame:#D2601B;--ink:#2B1A10;--gold:#FFD35C;--aqua:#BEE5E0;--teal:#14524E}
 *{box-sizing:border-box;margin:0}
 html{background:#504F4D;scroll-behavior:smooth;scroll-snap-type:y proximity;-webkit-text-size-adjust:100%}
-body{font-family:"Josefin Sans",system-ui,sans-serif;background:var(--cream);color:var(--ink);font-size:1.15rem;line-height:1.65;overflow-x:hidden}
+body{font-family:"Josefin Sans",system-ui,sans-serif;color:var(--ink);font-size:1.15rem;line-height:1.65;overflow-x:hidden}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--frame);outline-offset:3px}
 svg.logo{display:block;fill:currentColor;height:auto}
@@ -53,6 +53,9 @@ svg.logo{display:block;fill:currentColor;height:auto}
 .bar[data-t="dark"]{color:var(--ink);text-shadow:none}
 .bar .home{justify-self:start;display:block;width:104px;transition:opacity .35s}
 .bar.top .home{opacity:0;pointer-events:none}
+/* Over the hero the header scrolls with the page instead of being fixed, so iPhone Safari
+   doesn't treat it as a fixed top bar and paints a solid strip; the photo runs under the status bar. */
+.bar.top{position:absolute}
 .bar ul{display:flex;gap:2.2rem;list-style:none;padding:0;font-size:.85rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
 .bar ul a{display:block;text-decoration:none;padding:.5rem 0}
 
@@ -122,6 +125,7 @@ h2{font-size:clamp(2rem,7.5vw,5.2rem);font-weight:700;letter-spacing:.2em;text-t
 .stops b{display:block;font-size:1.25rem;letter-spacing:.05em}
 
 /* faq */
+.faq{background:var(--cream)}
 .faq .in{max-width:780px}
 .qa{margin-top:2.4rem;border-bottom:2px solid var(--ink)}
 .qa details{border-top:2px solid var(--ink)}
