@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sunbun-donut-co.netlify.app/sitemap.xml
+Sitemap: https://davallree.github.io/sunbun-co-site/sitemap.xml
