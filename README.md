@@ -10,11 +10,11 @@ Static one-page site for Sunbun Donut Co., small-batch donuts served from Sunnie
 
 ## Deploying
 
-No build step. GitHub Pages serves the repo root of `main` at https://davallree.github.io/sunbun-co-site/, and every push to `main` redeploys. (Settings → Pages → Deploy from a branch → `main`, `/ (root)`.)
+No build step. GitHub Pages serves the repo root of `main` at https://sunbundonut.co/ (the custom domain is set by the `CNAME` file and in Settings → Pages), and every push to `main` redeploys.
 
 ## Things to update later
 
-- **Domain:** the canonical, Open Graph, sitemap, and robots URLs use `https://davallree.github.io/sunbun-co-site/`, and `404.html` links to `/sunbun-co-site/`. Update both if the site gets its own domain.
+- **Domain:** the canonical, Open Graph, sitemap, and robots URLs use `https://sunbundonut.co/`. Update them and `CNAME` if the domain changes.
 - **Menu, prices, and the "Find Sunnie" schedule** are plain text in `index.html`.
 - **Gallery:** the carousel in the Book Sunnie section uses placeholder tiles. Swap in real photos.
 - **FAQ:** the preorder and allergy answers are placeholders to confirm.
