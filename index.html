@@ -10,7 +10,9 @@
 <meta name="author" content="Sunbun Donut Co.">
 <meta name="application-name" content="Sunbun Donut Co.">
 <meta name="apple-mobile-web-app-title" content="Sunbun">
-<meta name="theme-color" content="#C98A17">
+<meta name="theme-color" content="#504F4D" id="tc">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sunbun Donut Co.">
 <meta property="og:locale" content="en_US">
@@ -37,7 +39,7 @@
 <style>
 :root{--mustard:#C98A17;--mustard-d:#9C6A0C;--blush:#F4C6D3;--cream:#FFF9F0;--chalk:#222320;--frame:#D2601B;--ink:#2B1A10;--gold:#FFD35C;--aqua:#BEE5E0;--teal:#14524E}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-snap-type:y proximity;-webkit-text-size-adjust:100%}
+html{background:#504F4D;scroll-behavior:smooth;scroll-snap-type:y proximity;-webkit-text-size-adjust:100%}
 body{font-family:"Josefin Sans",system-ui,sans-serif;background:var(--cream);color:var(--ink);font-size:1.15rem;line-height:1.65;overflow-x:hidden}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--frame);outline-offset:3px}
@@ -339,6 +341,10 @@ document.documentElement.classList.add('js');
     rvs.forEach(function(el){io.observe(el)});
   }else{rvs.forEach(function(el){el.classList.add('show')})}
   var tick=false;
+  // Edge colour: iPhone overscroll areas and browser bars take the page background / theme-color,
+  // so match the hero photo at the top and the mustard footer section further down (no cream bars).
+  var root=document.documentElement,tc=document.getElementById('tc'),edge='';
+  function setEdge(c){if(c!==edge){edge=c;root.style.backgroundColor=c;if(tc)tc.setAttribute('content',c)}}
   // Parallax: CSS scroll-driven animation where supported (runs off the main thread, smooth on phones).
   // Otherwise JS fallback on mouse/trackpad devices only; touch devices get a static image instead of jitter.
   var sdt=window.CSS&&CSS.supports&&CSS.supports('animation-timeline: scroll()');
@@ -351,6 +357,7 @@ document.documentElement.classList.add('js');
     var mid=secs[0];secs.forEach(function(s){var r=s.getBoundingClientRect();if(r.top<=h/2&&r.bottom>h/2)mid=s});
     dotsEl.dataset.t=mid.dataset.nav||'dark';
     dots.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+    setEdge(y>h*.6?'#C98A17':'#504F4D');
     if(jsPar&&y<h*1.2)bg.style.transform='translate3d(0,'+(y*.22)+'px,0)';
   }
   addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(update)}},{passive:true});
